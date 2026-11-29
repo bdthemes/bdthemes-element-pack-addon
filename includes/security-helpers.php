@@ -160,6 +160,37 @@ if ( ! function_exists( 'element_pack_escape_shortcode_brackets_in_html' ) ) {
 	}
 }
 
+if ( ! function_exists( 'element_pack_lightbox_animation' ) ) {
+	/**
+	 * Validate a lightbox animation against the values the control actually offers.
+	 *
+	 * The value is interpolated into a UIkit `data-bdt-lightbox` option string,
+	 * which UIkit re-parses in the browser as `key: value;` pairs. Escaping the
+	 * value does not make that safe: the dangerous payload is structural rather
+	 * than HTML, so a semicolon can close `animation` and introduce an option of
+	 * UIkit's own - `template` among them, which is a script sink. Only the three
+	 * values the SELECT control offers are let through. Same as Element Pack Lite.
+	 *
+	 * @param mixed  $animation Raw setting value.
+	 * @param string $fallback  Value to use when the setting is not recognised.
+	 * @return string
+	 */
+	function element_pack_lightbox_animation( $animation, $fallback = 'slide' ) {
+		$allowed = (array) apply_filters(
+			'element_pack/lightbox/allowed_animations',
+			array( 'slide', 'fade', 'scale' )
+		);
+
+		$animation = is_string( $animation ) ? strtolower( trim( $animation ) ) : '';
+
+		if ( in_array( $animation, $allowed, true ) ) {
+			return $animation;
+		}
+
+		return in_array( $fallback, $allowed, true ) ? $fallback : 'slide';
+	}
+}
+
 if ( ! function_exists( 'element_pack_window_open_handler' ) ) {
 	/**
 	 * Build a safe window.open() call for an onclick attribute.
