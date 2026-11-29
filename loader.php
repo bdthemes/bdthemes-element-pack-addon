@@ -26,6 +26,34 @@ class Loader {
 	/** @var Loader|null */
 	private static $_instance = null;
 
+	/**
+	 * Widgets that print text other people wrote, through another plugin's
+	 * templates: comments, reviews, forum topics and replies, member, group and
+	 * donor names, donor comments, and form values echoed back from the request.
+	 * See escape_user_text_shortcodes().
+	 */
+	const USER_TEXT_WIDGETS = [
+		'bdt-post-comments',
+		'bdt-edd-product-reviews',
+		'bdt-edd-product-review-carousel',
+		'bdt-bbpress-forum-form',
+		'bdt-bbpress-forum-index',
+		'bdt-bbpress-reply-form',
+		'bdt-bbpress-single-forum',
+		'bdt-bbpress-single-reply',
+		'bdt-bbpress-single-tag',
+		'bdt-bbpress-single-topic',
+		'bdt-bbpress-single-view',
+		'bdt-bbpress-topic-form',
+		'bdt-bbpress-topic-index',
+		'bdt-bbpress-topic-tags',
+		'bdt-buddypress-friends',
+		'bdt-buddypress-group',
+		'bdt-buddypress-member',
+		'bdt-give-donor-wall',
+		'bdt-charitable-donors',
+	];
+
 	public static function instance() {
 		if ( null === self::$_instance ) {
 			self::$_instance = new self();
@@ -50,6 +78,27 @@ class Loader {
 		add_action( 'wp_enqueue_scripts', [ $this, 'register_bundles' ], 9 );
 		add_action( 'elementor/elements/categories_registered', [ $this, 'register_categories' ] );
 		add_action( 'elementor/init', [ $this, 'init_wpml' ] );
+		add_filter( 'elementor/widget/render_content', [ $this, 'escape_user_text_shortcodes' ], 10, 2 );
+	}
+
+	/**
+	 * Escape the square brackets in the output of USER_TEXT_WIDGETS.
+	 *
+	 * Elementor output is part of the_content, and core runs do_shortcode() on it
+	 * afterwards. A [shortcode] in an approved comment, a review, a forum post or
+	 * a member name would run there, although the plugin that owns the text never
+	 * runs shortcodes in it on its own pages. This filter sees every skin's output.
+	 *
+	 * @param string                 $content Rendered widget HTML.
+	 * @param \Elementor\Widget_Base $widget  The widget.
+	 * @return string
+	 */
+	public function escape_user_text_shortcodes( $content, $widget ) {
+		if ( is_object( $widget ) && method_exists( $widget, 'get_name' ) && in_array( $widget->get_name(), self::USER_TEXT_WIDGETS, true ) ) {
+			$content = element_pack_escape_shortcode_brackets_in_html( $content );
+		}
+
+		return $content;
 	}
 
 	/**
