@@ -1587,7 +1587,7 @@ class Image_Accordion extends Module_Base {
 		);
 
 		if ( ! empty( $settings['show_lightbox'] ) && $settings['show_lightbox'] === 'yes' ) {
-			$lightbox_animation = isset( $settings['lightbox_animation'] ) ? $settings['lightbox_animation'] : 'slide';
+			$lightbox_animation = element_pack_lightbox_animation( isset( $settings['lightbox_animation'] ) ? $settings['lightbox_animation'] : '' );
 			$this->add_render_attribute( 'image-accordion', 'data-bdt-lightbox', 'toggle: .bdt-ep-image-accordion-lightbox; animation:' . esc_attr( $lightbox_animation ) . ';' );
 			if ( ! empty( $settings['lightbox_autoplay'] ) && $settings['lightbox_autoplay'] === 'yes' ) {
 				$this->add_render_attribute( 'image-accordion', 'data-bdt-lightbox', 'autoplay: 500;' );
@@ -1666,7 +1666,7 @@ class Image_Accordion extends Module_Base {
 
 		var lbAttr = '';
 		if ( settings.show_lightbox === 'yes' ) {
-			lbAttr = 'toggle: .bdt-ep-image-accordion-lightbox; animation:' + ( settings.lightbox_animation || 'slide' ) + ';';
+			lbAttr = 'toggle: .bdt-ep-image-accordion-lightbox; animation:' + ( _.contains( [ 'slide', 'fade', 'scale' ], settings.lightbox_animation ) ? settings.lightbox_animation : 'slide' ) + ';';
 			if ( settings.lightbox_autoplay === 'yes' ) {
 				lbAttr += ' autoplay: 500;';
 				if ( settings.lightbox_pause === 'yes' ) {

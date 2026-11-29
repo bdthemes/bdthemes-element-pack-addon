@@ -1782,7 +1782,7 @@ class Post_Gallery extends Module_Base {
 		}
 
 		if ( 'lightbox' === $settings['show_link'] or 'both' === $settings['show_link'] ) {
-			$this->add_render_attribute( 'post-gallery', 'data-bdt-lightbox', 'toggle: .bdt-gallery-lightbox-item; animation:' . $settings['lightbox_animation'] . ';' );
+			$this->add_render_attribute( 'post-gallery', 'data-bdt-lightbox', 'toggle: .bdt-gallery-lightbox-item; animation:' . element_pack_lightbox_animation( $settings['lightbox_animation'] ) . ';' );
 			if ( $settings['lightbox_autoplay'] ) {
 				$this->add_render_attribute( 'post-gallery', 'data-bdt-lightbox', 'autoplay: 500;' );
 
