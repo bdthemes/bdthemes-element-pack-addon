@@ -609,7 +609,7 @@ class EDD_Product_Reviews extends Module_Base {
 								<?php if ($settings['show_author']) : ?>
 									<div class="ep-review-author-name">
 										<span><?php esc_html_e('purchase by', 'bdthemes-element-pack'); ?></span>
-										<?php printf('<a href="%2$s">%1$s</a>', esc_html($review->comment_author), esc_url(get_the_author_meta('url'))); ?>
+										<?php printf('<a href="%2$s">%1$s</a>', esc_html($review->comment_author), element_pack_escape_shortcode_brackets(esc_url(get_the_author_meta('url')))); ?>
 									</div>
 								<?php endif; ?>
 								<?php if ($settings['show_rating']) : ?>
