@@ -1,0 +1,72 @@
+name: Publish Release
+
+# Element Pack Pro installs this plugin with one click by reading the LATEST release of
+# this repository and downloading the first asset whose name starts with
+# `bdthemes-element-pack-addon` and ends with `.zip` (see Pro's
+# includes/Admin/class-addon-installer-service.php). The asset must unpack into a
+# `bdthemes-element-pack-addon/` folder, so the staging step below keeps that folder name.
+#
+# A release without a matching asset would break one-click install for everyone, so the
+# tag is checked against the plugin version before anything is published.
+#
+# Nothing is rebuilt here: `assets/` is committed, and the zip ships exactly the files the
+# tag holds, staged through .buildignore the same way `npm run zip` does locally.
+
+on:
+    push:
+        tags:
+            - '*'
+
+permissions:
+    contents: write
+
+jobs:
+    release-addon:
+        runs-on: ubuntu-latest
+
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Check the tag matches the plugin version
+              env:
+                  TAG: ${{ github.ref_name }}
+              run: |
+                  header=$(grep -m1 -E '^[[:space:]]*\*[[:space:]]*Version:' bdthemes-element-pack-addon.php | sed -E 's/.*Version:[[:space:]]*//' | tr -d '[:space:]')
+                  constant=$(grep -m1 "BDTEPA_VER" bdthemes-element-pack-addon.php | sed -E "s/.*'([^']*)'.*/\1/")
+                  echo "tag=$TAG header=$header BDTEPA_VER=$constant"
+                  if [ "$TAG" != "$header" ] || [ "$TAG" != "$constant" ]; then
+                      echo "::error::Tag $TAG does not match the plugin version (header $header, BDTEPA_VER $constant). Bump the version and retag."
+                      exit 1
+                  fi
+
+            - name: Stage the plugin folder
+              run: |
+                  mkdir -p bdthemes-element-pack-addon
+                  rsync -a --exclude-from=.buildignore ./ bdthemes-element-pack-addon/
+
+            - name: Archive release
+              env:
+                  TAG: ${{ github.ref_name }}
+              run: zip -rq "bdthemes-element-pack-addon-v.${TAG}.zip" bdthemes-element-pack-addon
+
+            - name: Verify the package Pro will install
+              env:
+                  TAG: ${{ github.ref_name }}
+              run: |
+                  zip="bdthemes-element-pack-addon-v.${TAG}.zip"
+                  ls -l "$zip"
+                  if ! unzip -l "$zip" | grep -q "bdthemes-element-pack-addon/bdthemes-element-pack-addon.php"; then
+                      echo "::error::$zip does not unpack into bdthemes-element-pack-addon/ with the plugin bootstrap. Pro could not install it."
+                      exit 1
+                  fi
+                  unzip -l "$zip" | head -20
+
+            - name: Create Release
+              uses: ncipollo/release-action@v1.14.0
+              with:
+                  artifacts: './bdthemes-element-pack-addon-v.${{ github.ref_name }}.zip'
+                  token: ${{ secrets.GITHUB_TOKEN }}
+                  removeArtifacts: true
+                  allowUpdates: true
+                  makeLatest: true
+                  tag: ${{ github.ref_name }}
