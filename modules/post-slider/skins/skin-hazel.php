@@ -77,6 +77,10 @@ class Skin_Hazel extends Elementor_Skin_Base {
 
 		$ratio = ($settings['slider_size_ratio']['width'] && $settings['slider_size_ratio']['height']) ? $settings['slider_size_ratio']['width'].":".$settings['slider_size_ratio']['height'] : '';
 
+		if ( ! empty( $settings['autoplay'] ) && 'yes' === ( $settings['autoplay_reverse'] ?? '' ) ) {
+			$this->parent->add_render_attribute( 'slider-settings', 'data-ep-autoplay-reverse', 'true' );
+		}
+
 	    $this->parent->add_render_attribute(
 			[
 				'slider-settings' => [

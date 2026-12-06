@@ -529,6 +529,17 @@ class Post_Slider extends Module_Base {
 		);
 
 		$this->add_control(
+			'autoplay_reverse',
+			[
+				'label'     => esc_html__('Reverse Direction', 'bdthemes-element-pack') . BDTEP_NC,
+				'type'      => Controls_Manager::SWITCHER,
+				'condition' => [
+					'autoplay' => 'yes',
+				],
+			]
+		);
+
+		$this->add_control(
 			'pause_on_hover',
 			[
 				'label' => esc_html__('Pause on Hover', 'bdthemes-element-pack'),
@@ -1727,6 +1738,10 @@ class Post_Slider extends Module_Base {
 		$id       = 'bdt-post-slider-' . $this->get_id();
 
 		$ratio = ($settings['slider_size_ratio']['width'] && $settings['slider_size_ratio']['height']) ? $settings['slider_size_ratio']['width'] . ":" . $settings['slider_size_ratio']['height'] : '';
+
+		if ( ! empty( $settings['autoplay'] ) && 'yes' === ( $settings['autoplay_reverse'] ?? '' ) ) {
+			$this->add_render_attribute( 'slider-settings', 'data-ep-autoplay-reverse', 'true' );
+		}
 
 		$this->add_render_attribute(
 			[
