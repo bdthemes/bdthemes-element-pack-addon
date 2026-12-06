@@ -1,6 +1,6 @@
 {
   "name": "bdthemes-element-pack-addon",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Element Pack Addon - legacy widgets companion for Element Pack Pro",
   "main": "index.php",
   "scripts": {

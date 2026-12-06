@@ -4,6 +4,10 @@
 
 - Post Slider and Thumb Gallery: a Reverse Direction switch under Autoplay plays the slides backwards (off by default)
 
+### Security
+
+- EDD Product Reviews and EDD Product Review Carousel: a shortcode in the author's website link is shown as text, not run
+
 ## 1.0.2 [1st December 2026]
 
 ### Fixed
