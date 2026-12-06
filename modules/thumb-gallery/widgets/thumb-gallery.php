@@ -718,7 +718,18 @@ class Thumb_Gallery extends Module_Base {
 				'label'     => esc_html__( 'Autoplay Interval', 'bdthemes-element-pack' ),
 				'type'      => Controls_Manager::NUMBER,
 				'default'   => 7000,
-				'condition' => [ 
+				'condition' => [
+					'autoplay' => 'yes',
+				],
+			]
+		);
+
+		$this->add_control(
+			'autoplay_reverse',
+			[
+				'label'     => esc_html__( 'Reverse Direction', 'bdthemes-element-pack' ) . BDTEP_NC,
+				'type'      => Controls_Manager::SWITCHER,
+				'condition' => [
 					'autoplay' => 'yes',
 				],
 			]
@@ -1803,6 +1814,10 @@ class Thumb_Gallery extends Module_Base {
 
 		if ( $settings['enable_height'] && ! empty( $settings["viewport_height"]["size"] ) ) {
 			$ratio = false;
+		}
+
+		if ( ! empty( $settings['autoplay'] ) && 'yes' === ( $settings['autoplay_reverse'] ?? '' ) ) {
+			$this->add_render_attribute( 'slider-settings', 'data-ep-autoplay-reverse', 'true' );
 		}
 
 		$this->add_render_attribute(

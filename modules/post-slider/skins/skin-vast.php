@@ -87,6 +87,10 @@ class Skin_Vast extends Elementor_Skin_Base {
 		$settings = $this->parent->get_settings();
 		$id       = 'bdt-post-slider-' . $this->parent->get_id();
 
+		if ( ! empty( $settings['autoplay'] ) && 'yes' === ( $settings['autoplay_reverse'] ?? '' ) ) {
+			$this->parent->add_render_attribute( 'slider-settings', 'data-ep-autoplay-reverse', 'true' );
+		}
+
 	    $this->parent->add_render_attribute(
 			[
 				'slider-settings' => [
