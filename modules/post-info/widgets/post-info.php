@@ -11,6 +11,7 @@ use Elementor\Core\Kits\Documents\Tabs\Global_Colors;
 use ElementPack\Base\Module_Base;
 
 use ElementPack\Traits\Global_Widget_Controls;
+use ElementPackAddon\Includes\Single_Template_Widget;
 if (!defined('ABSPATH')) {
 	exit;
 } // Exit if accessed directly
@@ -18,6 +19,7 @@ if (!defined('ABSPATH')) {
 class Post_Info extends Module_Base {
 
 	use Global_Widget_Controls;
+	use Single_Template_Widget;
 
 	public function get_name() {
 		return 'bdt-post-info';
@@ -37,9 +39,6 @@ class Post_Info extends Module_Base {
 
 	public function get_keywords() {
 		return ['post', 'comment', 'date', 'author', 'tags', 'alter'];
-	}
-	public function show_in_panel() {
-		return get_post_type() === 'elementor_library' || get_post_type() === 'post';
 	}
 
 	public function get_style_depends() {

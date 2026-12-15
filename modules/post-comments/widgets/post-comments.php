@@ -12,6 +12,7 @@ use Elementor\Plugin;
 
 
 use ElementPack\Traits\Global_Widget_Controls;
+use ElementPackAddon\Includes\Single_Template_Widget;
 if (!defined('ABSPATH')) {
 	exit;
 } // Exit if accessed directly
@@ -19,6 +20,7 @@ if (!defined('ABSPATH')) {
 class Post_Comments extends Module_Base {
 
 	use Global_Widget_Controls;
+	use Single_Template_Widget;
 
 	public function get_name() {
 		return 'bdt-post-comments';
@@ -34,9 +36,6 @@ class Post_Comments extends Module_Base {
 
 	public function get_categories() {
 		return ['bdt-template-builder'];
-	}
-	public function show_in_panel() {
-		return get_post_type() === 'elementor_library' || get_post_type() === 'post';
 	}
 	public function get_keywords() {
 		return ['post', 'title', 'blog', 'recent', 'news', 'comments', 'comment', 'post comments'];
