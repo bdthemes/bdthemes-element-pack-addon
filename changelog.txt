@@ -4,6 +4,10 @@
 
 - Text from users and visitors in widgets no longer runs shortcodes when Elementor's Element Caching is on
 
+### Fixed
+
+- Post Title, Post Content, Post Info, Post Comments and Post Featured Image now show in the editor for every Single template, including pages and products
+
 ## 1.0.3 [6th December 2026]
 
 ### Added
