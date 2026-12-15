@@ -14,6 +14,7 @@ use Elementor\Group_Control_Typography;
 use ElementPack\Base\Module_Base;
 
 use ElementPack\Traits\Global_Widget_Controls;
+use ElementPackAddon\Includes\Single_Template_Widget;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -22,6 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Post_Featured_Image extends Module_Base {
 
 	use Global_Widget_Controls;
+	use Single_Template_Widget;
 
 	public function get_name() {
 		return 'bdt-post-featured-image';
@@ -41,10 +43,6 @@ class Post_Featured_Image extends Module_Base {
 
 	public function get_keywords() {
 		return [ 'post', 'featured', 'image' ];
-	}
-
-	public function show_in_panel() {
-		return get_post_type() === 'elementor_library' || get_post_type() === 'post';
 	}
 
 	public function has_widget_inner_wrapper(): bool {
