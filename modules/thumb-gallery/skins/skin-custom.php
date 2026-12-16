@@ -151,7 +151,7 @@ class Skin_Custom extends Elementor_Skin_Base {
 							class="bdt-position-cover bdt-animation-kenburns<?php echo esc_attr( $kenburns_reverse ); ?> bdt-transform-origin-center-left">
 						<?php endif; ?>
 
-						<img src="<?php echo esc_url( $gallery_image ); ?>" alt="<?php echo esc_html( get_the_title() ); ?>">
+						<img src="<?php echo esc_url( $gallery_image ); ?>" alt="<?php echo esc_html( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?>">
 
 						<?php if ( $settings['kenburns_animation'] ) : ?>
 						</div>

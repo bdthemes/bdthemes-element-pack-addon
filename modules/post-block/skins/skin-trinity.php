@@ -64,8 +64,8 @@ class Skin_Trinity extends Elementor_Skin_Base {
 						<div class="bdt-post-block-item featured-part">
 							<div class="bdt-post-block-thumbnail-wrap bdt-position-relative">
 								<div class="bdt-post-block-thumbnail">
-									<a href="<?php echo esc_url( get_permalink() ); ?>" title="<?php echo esc_attr( get_the_title() ); ?>">
-										<img src="<?php echo esc_url( $image_src ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>">
+									<a href="<?php echo esc_url( get_permalink() ); ?>" title="<?php echo esc_attr( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?>">
+										<img src="<?php echo esc_url( $image_src ); ?>" alt="<?php echo esc_attr( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?>">
 									</a>
 								</div>
 								<div class="bdt-overlay-primary bdt-position-cover"></div>
@@ -86,7 +86,7 @@ class Skin_Trinity extends Elementor_Skin_Base {
 										$title_tag = Utils::get_valid_html_tag( $settings['featured_title_size'] );
 										?>
 										<<?php echo esc_attr( $title_tag ); ?> class="bdt-post-block-title bdt-margin-small-top">
-											<a href="<?php echo esc_url( get_permalink() ); ?>" class="bdt-post-block-link" title="<?php echo esc_attr( get_the_title() ); ?>"><?php echo esc_html( get_the_title() ); ?></a>
+											<a href="<?php echo esc_url( get_permalink() ); ?>" class="bdt-post-block-link" title="<?php echo esc_attr( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?>"><?php echo esc_html( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?></a>
 										</<?php echo esc_attr( $title_tag ); ?>>
 									<?php endif; ?>
 

@@ -29,13 +29,17 @@ class Loader {
 	/**
 	 * Widgets that print text other people wrote, through another plugin's
 	 * templates: comments, reviews, forum topics and replies, member, group and
-	 * donor names, donor comments, and form values echoed back from the request.
+	 * donor names, donor comments, and form values echoed back from the request,
+	 * and the profile, checkout, donation and receipt screens that print a
+	 * customer's or donor's own saved details.
 	 * See escape_user_text_shortcodes().
 	 */
 	const USER_TEXT_WIDGETS = [
 		'bdt-post-comments',
 		'bdt-edd-product-reviews',
 		'bdt-edd-product-review-carousel',
+		'bdt-easy-digital-profile-editor',
+		'bdt-edd-checkout',
 		'bdt-bbpress-forum-form',
 		'bdt-bbpress-forum-index',
 		'bdt-bbpress-reply-form',
@@ -51,7 +55,14 @@ class Loader {
 		'bdt-buddypress-group',
 		'bdt-buddypress-member',
 		'bdt-give-donor-wall',
+		'bdt-give-profile-editor',
+		'bdt-give-form',
+		'bdt-give-receipt',
+		'bdt-give-donation-history',
 		'bdt-charitable-donors',
+		'bdt-charitable-profile',
+		'bdt-charitable-donation-form',
+		'bdt-charitable-donations',
 	];
 
 	public static function instance() {
@@ -85,9 +96,10 @@ class Loader {
 	 * Escape the square brackets in the output of USER_TEXT_WIDGETS.
 	 *
 	 * Elementor output is part of the_content, and core runs do_shortcode() on it
-	 * afterwards. A [shortcode] in an approved comment, a review, a forum post or
-	 * a member name would run there, although the plugin that owns the text never
-	 * runs shortcodes in it on its own pages. This filter sees every skin's output.
+	 * afterwards. A [shortcode] in an approved comment, a review, a forum post, a
+	 * member name or a customer's saved profile would run there, although the
+	 * plugin that owns the text never runs shortcodes in it on its own pages. This
+	 * filter sees every skin's output.
 	 *
 	 * @param string                 $content Rendered widget HTML.
 	 * @param \Elementor\Widget_Base $widget  The widget.

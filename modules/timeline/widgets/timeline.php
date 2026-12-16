@@ -1621,7 +1621,7 @@ class Timeline extends Module_Base {
 			$thumb_id = get_post_thumbnail_id();
 			$image_url = $thumb_id ? wp_get_attachment_image_src( $thumb_id, 'large' ) : false;
 			$image_url = $image_url ? $image_url[0] : '';
-			$title     = get_the_title();
+			$title     = element_pack_escape_shortcode_brackets( get_the_title() );
 		} else {
 			$image_url = $item['timeline_image']['url'] ?? '';
 			$title     = $item['timeline_title'] ?? '';
@@ -1642,7 +1642,7 @@ class Timeline extends Module_Base {
 		$source = $settings['timeline_source'] ?? 'post';
 		if ( $source === 'post' ) {
 			$title_link = get_permalink();
-			$title      = get_the_title();
+			$title      = element_pack_escape_shortcode_brackets( get_the_title() );
 		} else {
 			$title_link = $item['timeline_link'] ?? '#';
 			$title      = $item['timeline_title'] ?? '';

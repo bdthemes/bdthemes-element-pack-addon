@@ -1616,7 +1616,7 @@ class Post_List extends Module_Base {
 					$post_id        = get_the_ID();
 					$image_src      = wp_get_attachment_image_src( get_post_thumbnail_id( $post_id ), $thumbnail_size );
 					$permalink      = get_permalink();
-					$the_title      = get_the_title();
+					$the_title      = element_pack_escape_shortcode_brackets( get_the_title() );
 					?>
 					<div class="bdt-item-wrap bdt-flex">
 						<div class="bdt-item bdt-flex bdt-flex-middle">

@@ -1945,12 +1945,12 @@ class Carousel extends Module_Base {
             <?php
             if ('yes' == $settings['show_link_option']) { ?>
                 <a href="<?php echo esc_url(get_permalink()); ?>" 
-                title="<?php echo ('yes' == $settings['show_caption']) ? esc_html($thumbnail_caption) : '' ?>">
+                title="<?php echo ('yes' == $settings['show_caption']) ? esc_html(element_pack_escape_shortcode_brackets($thumbnail_caption)) : '' ?>">
                 <?php
             } ?>
 
                 <?php
-                echo wp_kses_post($thumbnail_html) ?>
+                echo element_pack_escape_shortcode_brackets(wp_kses_post($thumbnail_html)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post() output, brackets turned into entities. ?>
 
                 <?php
                 if ('yes' == $settings['show_link_option']) { ?>
@@ -1998,7 +1998,7 @@ class Carousel extends Module_Base {
     ?>
         <span class="pc-author">
             <span><?php
-                    the_author(); ?></span>
+                    echo element_pack_escape_shortcode_brackets(get_the_author()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_author() output, brackets turned into entities. ?></span>
         </span>
     <?php
     }
@@ -2056,7 +2056,7 @@ class Carousel extends Module_Base {
             echo esc_attr(Utils::get_valid_html_tag($tag)); ?> class="<?php echo esc_attr(implode(" ", $classes)); ?>">
             <a href="<?php echo esc_url(get_permalink()); ?>">
                 <?php
-                the_title();
+                echo element_pack_escape_shortcode_brackets(get_the_title()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_title() output, brackets turned into entities.
                 ?>
             </a>
         </<?php

@@ -561,7 +561,7 @@ class Single_Post extends Module_Base {
 		$show_date     = ! empty( $settings['show_date'] );
 		$title_tag     = Utils::get_valid_html_tag( $settings['title_tags'] ?? 'h2' );
 		$post_permalink = get_permalink( $single_post->ID );
-		$post_title     = $single_post->post_title;
+		$post_title     = element_pack_escape_shortcode_brackets( $single_post->post_title );
 
 		$this->add_render_attribute( 'bdt-single-post-title', 'class', [ 'bdt-single-post-title', 'bdt-margin-small-top', 'bdt-margin-remove-bottom' ], true );
 

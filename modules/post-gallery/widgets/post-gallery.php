@@ -1462,14 +1462,14 @@ class Post_Gallery extends Module_Base {
 		<div <?php $this->print_render_attribute_string( 'image-wrap' ); ?>>
 			<?php
 			if ( ! $image_src ) {
-				printf( '<img src="%1$s" alt="%2$s">', esc_url( $placeholder_img_src ), esc_html( get_the_title() ) );
+				printf( '<img src="%1$s" alt="%2$s">', esc_url( $placeholder_img_src ), esc_html( element_pack_escape_shortcode_brackets( get_the_title() ) ) );
 			} else {
 				print( wp_get_attachment_image(
 					get_post_thumbnail_id(),
 					$settings['thumbnail_size_size'],
 					false,
 					[ 
-						'alt' => esc_html( get_the_title() )
+						'alt' => esc_html( element_pack_escape_shortcode_brackets( get_the_title() ) )
 					]
 				) );
 			}
@@ -1611,7 +1611,7 @@ class Post_Gallery extends Module_Base {
 		?>
 		<a class="bdt-post-gallery-title-link" href="<?php echo esc_url( $title_link ); ?>" <?php echo esc_attr( $target ); ?>>
 			<<?php echo esc_attr( Utils::get_valid_html_tag( $tag ) ); ?> class="bdt-gallery-item-title bdt-margin-remove">
-				<?php the_title() ?>
+				<?php echo element_pack_escape_shortcode_brackets( get_the_title() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_title() output, brackets turned into entities. ?>
 			</<?php echo esc_attr( Utils::get_valid_html_tag( $tag ) ); ?>>
 		</a>
 		<?php
@@ -1716,7 +1716,7 @@ class Post_Gallery extends Module_Base {
 									( 'icon' == $settings['link_type'] ) ? 'bdt-link-icon' : 'bdt-link-text'
 								],
 								'data-elementor-open-lightbox' => 'no',
-								'data-caption'                 => wp_kses_post(get_the_title()),
+								'data-caption'                 => element_pack_escape_shortcode_brackets(wp_kses_post(get_the_title())),
 								'href'                         => esc_url( $img_url )
 							]
 						],

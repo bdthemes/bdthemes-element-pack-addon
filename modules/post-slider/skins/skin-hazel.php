@@ -36,7 +36,7 @@ class Skin_Hazel extends Elementor_Skin_Base {
 			<div class="bdt-grid bdt-grid-collapse" data-bdt-grid>
 				<div class="bdt-position-relative bdt-width-1-2 bdt-width-2-3@m bdt-post-slider-thumbnail">
 					<div>
-						<img src="<?php echo esc_url($slider_thumbnail); ?>" alt="<?php echo esc_html(get_the_title()); ?>">						
+						<img src="<?php echo esc_url($slider_thumbnail); ?>" alt="<?php echo esc_html(element_pack_escape_shortcode_brackets(get_the_title())); ?>">						
 					</div>
 				</div>
 
@@ -55,7 +55,7 @@ class Skin_Hazel extends Elementor_Skin_Base {
 						<?php if ($settings['show_meta']) : ?>
 							<div class="bdt-post-slider-meta bdt-flex-inline bdt-flex-middle bdt-margin-small-top" data-bdt-slideshow-parallax="x: 250, -250">
 								<a class="bdt-flex bdt-flex-middle" href="<?php echo esc_url(get_author_posts_url( get_the_author_meta( 'ID' ) )); ?>">
-								<div class="bdt-display-inline-block bdt-text-capitalize bdt-author"><?php echo esc_attr(get_the_author()); ?></div> 
+								<div class="bdt-display-inline-block bdt-text-capitalize bdt-author"><?php echo esc_attr(element_pack_escape_shortcode_brackets(get_the_author())); ?></div> 
 								</a>
 								<span class=""><?php esc_html_e('On', 'bdthemes-element-pack'); ?> <?php $this->parent->render_date(); ?></span>
 							</div>
@@ -123,7 +123,7 @@ class Skin_Hazel extends Elementor_Skin_Base {
 		<div class="bdt-post-slider-title-wrap" data-bdt-slideshow-parallax="x: 150, -150">
 			<a href="<?php echo esc_url(get_permalink()); ?>">
 				<<?php echo esc_attr(Utils::get_valid_html_tag($tag)); ?> class="bdt-post-slider-title bdt-margin-remove-bottom">
-					<?php the_title() ?>
+					<?php echo element_pack_escape_shortcode_brackets(get_the_title()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_title() output, brackets turned into entities. ?>
 				</<?php echo esc_attr(Utils::get_valid_html_tag($tag)); ?>>
 			</a>
 		</div>

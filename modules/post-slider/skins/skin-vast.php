@@ -31,7 +31,7 @@ class Skin_Vast extends Elementor_Skin_Base {
 		?>
 		<div class="bdt-post-slider-item">
 			<div class="bdt-position-relative bdt-post-slider-thumbnail">
-				<img src="<?php echo esc_url($slider_thumbnail); ?>" alt="<?php echo esc_html(get_the_title()); ?>">
+				<img src="<?php echo esc_url($slider_thumbnail); ?>" alt="<?php echo esc_html(element_pack_escape_shortcode_brackets(get_the_title())); ?>">
 				<?php //$this->render_navigation(); ?>
 			</div>
 
@@ -56,7 +56,7 @@ class Skin_Vast extends Elementor_Skin_Base {
 						<div class="">
 							<span class="">
 								<a class="" href="<?php echo esc_url(get_author_posts_url( get_the_author_meta( 'ID' ) )); ?>">
-								<?php echo esc_attr(get_the_author()); ?>
+								<?php echo esc_attr(element_pack_escape_shortcode_brackets(get_the_author())); ?>
 								</a>
 								<span class="bdt-display-inline-block bdt-margin-remove">
 									<?php echo esc_html_x('On', 'Frontend', 'bdthemes-element-pack'); ?> <?php $this->parent->render_date(); ?>
@@ -129,7 +129,7 @@ class Skin_Vast extends Elementor_Skin_Base {
 		<div class="bdt-post-slider-title-wrap">
 			<a href="<?php echo esc_url(get_permalink()); ?>">
 				<<?php echo esc_attr(Utils::get_valid_html_tag($tag)); ?> class="bdt-post-slider-title bdt-margin-remove-bottom" data-bdt-slider-parallax="x: 200,-200">
-					<?php the_title() ?>
+					<?php echo element_pack_escape_shortcode_brackets(get_the_title()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_title() output, brackets turned into entities. ?>
 				</<?php echo esc_attr(Utils::get_valid_html_tag($tag)); ?>>
 			</a>
 		</div>
