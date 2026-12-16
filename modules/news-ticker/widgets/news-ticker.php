@@ -668,7 +668,7 @@ class News_Ticker extends Module_Base {
 
 			<?php $this->render_time( $settings ); ?>
 
-			<?php the_title() ?>
+			<?php echo element_pack_escape_shortcode_brackets( get_the_title() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_title() output, brackets turned into entities. ?>
 		</a>
 		<?php
 	}

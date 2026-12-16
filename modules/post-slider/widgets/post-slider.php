@@ -1672,7 +1672,7 @@ class Post_Slider extends Module_Base {
 		<div class="bdt-post-slider-title-wrap" data-bdt-slideshow-parallax="x: 200,-200">
 			<a href="<?php echo esc_url(get_permalink()); ?>">
 				<<?php echo esc_attr(Utils::get_valid_html_tag($tag)); ?> class="bdt-post-slider-title bdt-margin-remove-bottom">
-					<?php the_title() ?>
+					<?php echo element_pack_escape_shortcode_brackets(get_the_title()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_title() output, brackets turned into entities. ?>
 				</<?php echo esc_attr(Utils::get_valid_html_tag($tag)); ?>>
 			</a>
 		</div>
@@ -1813,14 +1813,14 @@ class Post_Slider extends Module_Base {
 				<?php endif; ?>
 				<?php
 				if (!$slider_thumbnail) {
-					printf('<img src="%1$s" alt="%2$s">', esc_url($placeholder_image_src), esc_html(get_the_title()));
+					printf('<img src="%1$s" alt="%2$s">', esc_url($placeholder_image_src), esc_html(element_pack_escape_shortcode_brackets(get_the_title())));
 				} else {
 					print(wp_get_attachment_image(
 						get_post_thumbnail_id(),
 						$thumbnail_size,
 						false,
 						[
-							'alt' => esc_html(get_the_title()),
+							'alt' => esc_html(element_pack_escape_shortcode_brackets(get_the_title())),
 							'data-bdt-cover' => true
 						]
 					));
@@ -1851,7 +1851,7 @@ class Post_Slider extends Module_Base {
 								<div class="bdt-author bdt-margin-small-right bdt-border-circle bdt-overflow-hidden bdt-visible@m">
 									<?php echo get_avatar(get_the_author_meta('ID'), 28); ?>
 								</div>
-								<span class="bdt-author bdt-text-capitalize"><?php echo esc_attr(get_the_author()); ?> </span>
+								<span class="bdt-author bdt-text-capitalize"><?php echo esc_attr(element_pack_escape_shortcode_brackets(get_the_author())); ?> </span>
 							</a>
 							<span><?php esc_html_e('On', 'bdthemes-element-pack'); ?> <?php $this->render_date(); ?></span>
 						</div>
@@ -1908,14 +1908,14 @@ class Post_Slider extends Module_Base {
 										<div class="bdt-width-auto bdt-post-slider-thumb-wrap">
 											<?php
 											if (!$slider_thumbnail) {
-												printf('<img src="%1$s" alt="%2$s">', esc_url($placeholder_image_src), esc_html(get_the_title()));
+												printf('<img src="%1$s" alt="%2$s">', esc_url($placeholder_image_src), esc_html(element_pack_escape_shortcode_brackets(get_the_title())));
 											} else {
 												print(wp_get_attachment_image(
 													get_post_thumbnail_id(),
 													'thumbnail',
 													false,
 													[
-														'alt' => esc_html(get_the_title())
+														'alt' => esc_html(element_pack_escape_shortcode_brackets(get_the_title()))
 													]
 												));
 											}
@@ -1924,7 +1924,7 @@ class Post_Slider extends Module_Base {
 									<?php endif; ?>
 									<div class="bdt-margin-small-left bdt-visible@m">
 										<<?php echo esc_attr(Utils::get_valid_html_tag($settings['thumb_title_tag'])); ?> class="bdt-margin-remove-bottom thumb-title-default-skin">
-											<?php echo esc_attr(get_the_title()); ?>
+											<?php echo esc_attr(element_pack_escape_shortcode_brackets(get_the_title())); ?>
 										</<?php echo esc_attr(Utils::get_valid_html_tag($settings['thumb_title_tag'])); ?>>
 
 										<?php if ($settings['show_meta']) : ?>

@@ -43,7 +43,7 @@ class Skin_Trosia extends Elementor_Skin_Base {
 									('icon' == $settings['link_type']) ? 'bdt-link-icon' : 'bdt-link-text'
 								],
 								'data-elementor-open-lightbox' => 'no',
-								'data-caption'                 => wp_kses_post(get_the_title()),
+								'data-caption'                 => element_pack_escape_shortcode_brackets(wp_kses_post(get_the_title())),
 								'href'                         => esc_url($img_url)
 							]
 						], '', '', true

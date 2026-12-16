@@ -83,8 +83,8 @@ class Skin_Genesis extends Elementor_Skin_Base {
 						<div class="bdt-width-1-<?php echo esc_attr( $settings['featured_item'] ); ?>@m">
 							<div class="bdt-post-block-item featured-part">
 								<div class="bdt-post-block-img-wrapper bdt-margin-bottom">
-									<a href="<?php echo esc_url( get_permalink() ); ?>" title="<?php echo esc_attr( get_the_title() ); ?>">
-										<img src="<?php echo esc_url( $image_src ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>">
+									<a href="<?php echo esc_url( get_permalink() ); ?>" title="<?php echo esc_attr( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?>">
+										<img src="<?php echo esc_url( $image_src ); ?>" alt="<?php echo esc_attr( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?>">
 									</a>
 								</div>
 
@@ -95,7 +95,7 @@ class Skin_Genesis extends Elementor_Skin_Base {
 										$title_tag = Utils::get_valid_html_tag( $settings['featured_title_size'] );
 										?>
 										<<?php echo esc_attr( $title_tag ); ?> class="bdt-post-block-title">
-											<a href="<?php echo esc_url( get_permalink() ); ?>" class="bdt-post-block-link" title="<?php echo esc_attr( get_the_title() ); ?>"><?php echo esc_html( get_the_title() ); ?></a>
+											<a href="<?php echo esc_url( get_permalink() ); ?>" class="bdt-post-block-link" title="<?php echo esc_attr( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?>"><?php echo esc_html( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?></a>
 										</<?php echo esc_attr( $title_tag ); ?>>
 									<?php endif; ?>
 
@@ -141,8 +141,8 @@ class Skin_Genesis extends Elementor_Skin_Base {
 						<li>
 							<div class="bdt-flex">
 								<div class="bdt-post-block-thumbnail bdt-width-auto">
-									<a href="<?php echo esc_url( get_permalink() ); ?>" title="<?php echo esc_attr( get_the_title() ); ?>">
-										<img src="<?php echo esc_url( $image_src_thumbnail ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>">
+									<a href="<?php echo esc_url( get_permalink() ); ?>" title="<?php echo esc_attr( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?>">
+										<img src="<?php echo esc_url( $image_src_thumbnail ); ?>" alt="<?php echo esc_attr( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?>">
 									</a>
 								</div>
 								<div class="bdt-post-block-desc bdt-width-expand bdt-margin-small-left">
@@ -151,7 +151,7 @@ class Skin_Genesis extends Elementor_Skin_Base {
 										$list_title_tag = Utils::get_valid_html_tag( $settings['list_title_size'] );
 										?>
 										<<?php echo esc_attr( $list_title_tag ); ?> class="bdt-post-block-title">
-											<a href="<?php echo esc_url( get_permalink() ); ?>" class="bdt-post-block-link" title="<?php echo esc_attr( get_the_title() ); ?>"><?php echo esc_html( get_the_title() ); ?></a>
+											<a href="<?php echo esc_url( get_permalink() ); ?>" class="bdt-post-block-link" title="<?php echo esc_attr( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?>"><?php echo esc_html( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?></a>
 										</<?php echo esc_attr( $list_title_tag ); ?>>
 									<?php endif; ?>
 

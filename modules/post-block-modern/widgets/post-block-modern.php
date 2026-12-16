@@ -1396,8 +1396,8 @@ class Post_Block_Modern extends Module_Base {
 										<<?php echo esc_attr( $title_tag ); ?>
 											<?php $this->print_render_attribute_string( 'bdt-post-block-modern-title' ); ?>>
 											<a href="<?php echo esc_url( get_permalink() ); ?>" class="bdt-link-reset"
-												title="<?php echo esc_attr( get_the_title() ); ?>">
-												<?php echo esc_html( get_the_title() ); ?>
+												title="<?php echo esc_attr( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?>">
+												<?php echo esc_html( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?>
 											</a>
 										</<?php echo esc_attr( $title_tag ); ?>>
 									<?php endif ?>
@@ -1427,8 +1427,8 @@ class Post_Block_Modern extends Module_Base {
 										<<?php echo esc_attr( $title_tag ); ?>
 											<?php $this->print_render_attribute_string( 'bdt-post-block-modern-title' ); ?>>
 											<a href="<?php echo esc_url( get_permalink() ); ?>" class="bdt-link-reset"
-												title="<?php echo esc_attr( get_the_title() ); ?>">
-												<?php echo esc_html( get_the_title() ); ?>
+												title="<?php echo esc_attr( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?>">
+												<?php echo esc_html( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?>
 											</a>
 										</<?php echo esc_attr( $title_tag ); ?>>
 									<?php endif ?>

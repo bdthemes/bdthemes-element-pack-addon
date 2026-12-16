@@ -989,17 +989,17 @@ class Post_Card extends Module_Base {
 							$placeholder_image_src = \Elementor\Utils::get_placeholder_image_src();
 							$image_src             = wp_get_attachment_image_src( get_post_thumbnail_id(), $thumbnail_size );
 							?>
-							<a href="<?php echo esc_url( get_permalink() ); ?>" title="<?php echo esc_attr( get_the_title() ); ?>" class="bdt-post-card-thumb">
+							<a href="<?php echo esc_url( get_permalink() ); ?>" title="<?php echo esc_attr( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?>" class="bdt-post-card-thumb">
 								<?php
 								if ( ! $image_src ) {
-									printf( '<img src="%1$s" alt="%2$s">', esc_url( $placeholder_image_src ), esc_attr( get_the_title() ) );
+									printf( '<img src="%1$s" alt="%2$s">', esc_url( $placeholder_image_src ), esc_attr( element_pack_escape_shortcode_brackets( get_the_title() ) ) );
 								} else {
 									echo wp_get_attachment_image(
 										get_post_thumbnail_id(),
 										$thumbnail_size,
 										false,
 										[
-											'alt' => esc_attr( get_the_title() ),
+											'alt' => esc_attr( element_pack_escape_shortcode_brackets( get_the_title() ) ),
 										]
 									);
 								}
@@ -1023,7 +1023,7 @@ class Post_Card extends Module_Base {
 							if ( ! empty( $settings['title'] ) && $settings['title'] === 'yes' ) :
 								?>
 								<<?php echo esc_attr( Utils::get_valid_html_tag( $title_tags ) ); ?> <?php $this->print_render_attribute_string( 'bdt-post-card-title' ); ?>>
-									<a href="<?php echo esc_url( get_permalink() ); ?>" title="<?php echo esc_attr( get_the_title() ); ?>"><?php echo esc_html( get_the_title() ); ?></a>
+									<a href="<?php echo esc_url( get_permalink() ); ?>" title="<?php echo esc_attr( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?>"><?php echo esc_html( element_pack_escape_shortcode_brackets( get_the_title() ) ); ?></a>
 								</<?php echo esc_attr( Utils::get_valid_html_tag( $title_tags ) ); ?>>
 							<?php endif; ?>
 

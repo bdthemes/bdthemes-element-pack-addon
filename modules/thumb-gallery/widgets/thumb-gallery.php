@@ -1727,7 +1727,7 @@ class Thumb_Gallery extends Module_Base {
 
 			<<?php echo esc_attr( Utils::get_valid_html_tag( $tag ) ); ?> class="
 				<?php echo wp_kses_post( implode( " ", $classes ) ); ?>">
-				<?php the_title(); ?>
+				<?php echo element_pack_escape_shortcode_brackets( get_the_title() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_title() output, brackets turned into entities. ?>
 			</<?php echo esc_attr( Utils::get_valid_html_tag( $tag ) ); ?>>
 
 			<?php if ( 'yes' == $settings['title_link_option'] ) { ?>
@@ -1897,14 +1897,14 @@ class Thumb_Gallery extends Module_Base {
 					endif;
 
 					if ( ! $gallery_thumbnail ) {
-						printf( '<img src="%1$s" alt="%2$s">', esc_url( $placeholder_image_src ), esc_html( get_the_title() ) );
+						printf( '<img src="%1$s" alt="%2$s">', esc_url( $placeholder_image_src ), esc_html( element_pack_escape_shortcode_brackets( get_the_title() ) ) );
 					} else {
 						print( wp_get_attachment_image(
 							get_post_thumbnail_id(),
 							'full',
 							false,
 							[ 
-								'alt' => esc_html( get_the_title() )
+								'alt' => esc_html( element_pack_escape_shortcode_brackets( get_the_title() ) )
 							]
 						) );
 					}

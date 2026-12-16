@@ -2924,7 +2924,7 @@ class Post_Grid extends Module_Base {
 
 		echo
 			'<div class="bdt-post-grid-img-wrap bdt-overflow-hidden">
-				<a href="' . esc_url( get_permalink() ) . '" class="bdt-transition-' . esc_attr( $this->get_settings( 'image_animation' ) ) . ' bdt-background-cover bdt-transition-opaque bdt-flex" title="' . esc_attr( get_the_title() ) . '" style="background-image: url(' . esc_url( $image_src ) . ')">
+				<a href="' . esc_url( get_permalink() ) . '" class="bdt-transition-' . esc_attr( $this->get_settings( 'image_animation' ) ) . ' bdt-background-cover bdt-transition-opaque bdt-flex" title="' . esc_attr( element_pack_escape_shortcode_brackets( get_the_title() ) ) . '" style="background-image: url(' . esc_url( $image_src ) . ')">
   				</a>
 			</div>';
 	}
@@ -2936,12 +2936,14 @@ class Post_Grid extends Module_Base {
 			return;
 		}
 
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post() output, brackets turned into entities.
 		echo
 			'<' . esc_attr( Utils::get_valid_html_tag( $settings['title_tags'] ) ) . ' class="bdt-post-grid-title">
-				<a href="' . esc_url( get_permalink() ) . '" class="bdt-post-grid-link" title="' . esc_attr( get_the_title() ) . '">
-					' . wp_kses_post( get_the_title() ) . '
+				<a href="' . esc_url( get_permalink() ) . '" class="bdt-post-grid-link" title="' . esc_attr( element_pack_escape_shortcode_brackets( get_the_title() ) ) . '">
+					' . element_pack_escape_shortcode_brackets( wp_kses_post( get_the_title() ) ) . '
 				</a>
 			</' . esc_attr( Utils::get_valid_html_tag( $settings['title_tags'] ) ) . '>';
+		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 
 	public function render_author() {
@@ -2951,7 +2953,7 @@ class Post_Grid extends Module_Base {
 		}
 
 		echo
-			'<span class="bdt-post-grid-author"><a href="' . esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ) . '">' . wp_kses_post( get_the_author() ) . '</a></span>';
+			'<span class="bdt-post-grid-author"><a href="' . esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ) . '">' . element_pack_escape_shortcode_brackets( wp_kses_post( get_the_author() ) ) . '</a></span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post() output, brackets turned into entities.
 	}
 
 	public function render_date() {

@@ -62,8 +62,8 @@ class Skin_Alice extends Elementor_Skin_Base {
 
 			?>
 			<div class="bdt-ep-carousel-thumbnail bdt-overflow-hidden">
-				<a href="<?php echo esc_url(get_permalink()); ?>" class="bdt-background-cover" title="<?php echo esc_html(get_the_title()); ?>">
-					<?php echo wp_kses_post($thumbnail_html); ?>
+				<a href="<?php echo esc_url(get_permalink()); ?>" class="bdt-background-cover" title="<?php echo esc_html(element_pack_escape_shortcode_brackets(get_the_title())); ?>">
+					<?php echo element_pack_escape_shortcode_brackets(wp_kses_post($thumbnail_html)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post() output, brackets turned into entities. ?>
 				</a>
 			</div>
 			

@@ -1177,7 +1177,7 @@ class Post_Grid_Tab extends Module_Base {
 	public function render_content_image( $image_id, $size ) {
 		$placeholder_src = Utils::get_placeholder_image_src();
 		$image_src       = wp_get_attachment_image_src( $image_id, $size );
-		$the_title       = get_the_title();
+		$the_title       = element_pack_escape_shortcode_brackets( get_the_title() );
 		?>
 		<div class="bdt-post-grid-tab-image">
 			<div class="bdt-post-grid-tab-image-inner bdt-gt-mh bdt-cover-container">
@@ -1205,7 +1205,7 @@ class Post_Grid_Tab extends Module_Base {
 		$placeholder_src = Utils::get_placeholder_image_src();
 		$image_src       = Group_Control_Image_Size::get_attachment_image_src( $image_id, 'thumbnail', $settings );
 		$thumbnail_size  = $settings['thumbnail_size'] ?? 'thumbnail';
-		$the_title       = get_the_title();
+		$the_title       = element_pack_escape_shortcode_brackets( get_the_title() );
 		?>
 		<div class="bdt-post-grid-tab-thumbnail" title="<?php echo esc_attr( $the_title ); ?>">
 			<?php
@@ -1234,7 +1234,7 @@ class Post_Grid_Tab extends Module_Base {
 		?>
 		<a href="<?php echo esc_url( get_the_permalink() ); ?>">
 			<<?php echo esc_attr( $tag ); ?> class="bdt-post-grid-tab-item-title bdt-margin-remove">
-				<?php the_title(); ?>
+				<?php echo element_pack_escape_shortcode_brackets( get_the_title() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_title() output, brackets turned into entities. ?>
 			</<?php echo esc_attr( $tag ); ?>>
 		</a>
 		<?php
@@ -1242,7 +1242,7 @@ class Post_Grid_Tab extends Module_Base {
 
 	public function render_tab_title() {
 		echo '<div class="bdt-post-grid-tab-title">';
-		the_title();
+		echo element_pack_escape_shortcode_brackets( get_the_title() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_title() output, brackets turned into entities.
 		echo '</div>';
 	}
 
@@ -1251,7 +1251,7 @@ class Post_Grid_Tab extends Module_Base {
 		if ( empty( $settings['show_author'] ) ) {
 			return;
 		}
-		echo '<span class="bdt-post-grid-tab-author">' . esc_html( get_the_author() ) . '</span>';
+		echo '<span class="bdt-post-grid-tab-author">' . esc_html( element_pack_escape_shortcode_brackets( get_the_author() ) ) . '</span>';
 	}
 
 	public function render_date( $settings ) {
