@@ -73,6 +73,7 @@ class Wpml {
 					'editor_type' => 'LINE',
 				],
 			],
+			'integration-class' => __NAMESPACE__ . '\\WPML_ElementPack_News_Ticker',
 		];
 
 		$nodes_to_translate[ 'bdt-age-gate' ] = [
@@ -144,6 +145,11 @@ class Wpml {
 					'type'        => esc_html__( 'Button Text', 'bdthemes-element-pack' ),
 					'editor_type' => 'LINE',
 				],
+				'link' => [
+					'field'       => 'url',
+					'type'        => esc_html__( 'Button Link', 'bdthemes-element-pack' ),
+					'editor_type' => 'LINK',
+				],
 			],
 		];
 
@@ -208,6 +214,25 @@ class Wpml {
 					'type'        => esc_html__( 'Badge Text', 'bdthemes-element-pack' ),
 					'editor_type' => 'LINE',
 				],
+				// Three links: each gets its own field_id, or WPML names all of them "url-…".
+				'title_link_url' => [
+					'field'       => 'url',
+					'field_id'    => 'title_link_url',
+					'type'        => esc_html__( 'Title Link', 'bdthemes-element-pack' ),
+					'editor_type' => 'LINK',
+				],
+				'global_link_url' => [
+					'field'       => 'url',
+					'field_id'    => 'global_link_url',
+					'type'        => esc_html__( 'Global Link', 'bdthemes-element-pack' ),
+					'editor_type' => 'LINK',
+				],
+				'readmore_link' => [
+					'field'       => 'url',
+					'field_id'    => 'readmore_link',
+					'type'        => esc_html__( 'Read More Link', 'bdthemes-element-pack' ),
+					'editor_type' => 'LINK',
+				],
 			],
 		];
 
@@ -230,7 +255,13 @@ class Wpml {
 
 		$nodes_to_translate[ 'bdt-image-accordion' ] = [
 			'conditions' => [ 'widgetType' => 'bdt-image-accordion' ],
-			'fields'     => [],
+			'fields'     => [
+				[
+					'field'       => 'link_text',
+					'type'        => esc_html__( 'Link Text', 'bdthemes-element-pack' ),
+					'editor_type' => 'LINE',
+				],
+			],
 			'integration-class' => __NAMESPACE__ . '\\WPML_ElementPack_Image_Accordion',
 		];
 
@@ -325,6 +356,16 @@ class Wpml {
 					'type'        => esc_html__( 'Button Text', 'bdthemes-element-pack' ),
 					'editor_type' => 'LINE',
 				],
+				[
+					'field'       => 'hazel_prev_text',
+					'type'        => esc_html__( 'Prev Text', 'bdthemes-element-pack' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'hazel_next_text',
+					'type'        => esc_html__( 'Next Text', 'bdthemes-element-pack' ),
+					'editor_type' => 'LINE',
+				],
 			],
 		];
 
@@ -342,6 +383,7 @@ class Wpml {
 					'editor_type' => 'LINK',
 				],
 			],
+			'integration-class' => __NAMESPACE__ . '\\WPML_ElementPack_Thumb_Gallery',
 		];
 
 		$nodes_to_translate[ 'bdt-timeline' ] = [

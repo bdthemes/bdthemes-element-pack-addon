@@ -18,7 +18,14 @@ class WPML_ElementPack_Post_Info extends \ElementPack\Includes\WPML_Module_With_
 	 * @return array
 	 */
 	public function get_fields() {
-		return array( 'custom_text', 'custom_url' => ['url'] );
+		return array(
+			'custom_text',
+			'custom_url' => ['url'],
+			'text_prefix',
+			'string_no_comments',
+			'string_one_comment',
+			'string_comments',
+		);
 	}
 
 	/**
@@ -33,6 +40,18 @@ class WPML_ElementPack_Post_Info extends \ElementPack\Includes\WPML_Module_With_
 
 			case 'custom_url':
 				return esc_html__( 'Custom URL', 'bdthemes-element-pack' );
+
+			case 'text_prefix':
+				return esc_html__( 'Before Text', 'bdthemes-element-pack' );
+
+			case 'string_no_comments':
+				return esc_html__( 'No Comments', 'bdthemes-element-pack' );
+
+			case 'string_one_comment':
+				return esc_html__( 'One Comment', 'bdthemes-element-pack' );
+
+			case 'string_comments':
+				return esc_html__( 'Comments', 'bdthemes-element-pack' );
 
 			default:
 				return '';
@@ -50,6 +69,12 @@ class WPML_ElementPack_Post_Info extends \ElementPack\Includes\WPML_Module_With_
 
 			case 'custom_url':
 				return 'LINK';
+
+			case 'text_prefix':
+			case 'string_no_comments':
+			case 'string_one_comment':
+			case 'string_comments':
+				return 'LINE';
 
 			default:
 				return '';
