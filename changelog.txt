@@ -1,3 +1,15 @@
+## 1.0.5 [23rd December 2026]
+
+### Security
+
+- More widgets show text from users as plain text, never as a shortcode
+- Stricter shortcode escaping for user text
+
+### Fixed
+
+- WPML: more widget texts and links can be translated
+- Post Info: a % sign in a comment-count text no longer breaks the page
+
 ## 1.0.4 [15th December 2026]
 
 ### Security
