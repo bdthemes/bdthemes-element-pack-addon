@@ -21,7 +21,7 @@ class WPML_ElementPack_Team_Member extends \ElementPack\Includes\WPML_Module_Wit
 	public function get_fields() {
 		return array(
 			'social_link_title',
-			'social_link_url' => 'url',
+			'social_icon_link' => array( 'url' ),
 		);
 	}
 
@@ -34,7 +34,7 @@ class WPML_ElementPack_Team_Member extends \ElementPack\Includes\WPML_Module_Wit
 			case 'social_link_title':
 				return esc_html__('Social Label', 'bdthemes-element-pack');
 
-			case 'social_link_url':
+			case 'social_icon_link':
 				return esc_html__('Social URL', 'bdthemes-element-pack');
 
 			default:
@@ -51,7 +51,7 @@ class WPML_ElementPack_Team_Member extends \ElementPack\Includes\WPML_Module_Wit
 			case 'social_link_title':
 				return 'LINE';
 
-			case 'social_link_url':
+			case 'social_icon_link':
 				return 'LINK';
 
 			default:
