@@ -871,7 +871,15 @@ class Post_Info extends Module_Base {
 					if (0 === $num_comments) {
 						$item_data['text'] = $default_strings['string_no_comments'];
 					} else {
-						$item_data['text'] = sprintf( ( 1 === $num_comments ) ? $default_strings['string_one_comment'] : $default_strings['string_comments'], $num_comments );
+						$format = ( 1 === $num_comments ) ? $default_strings['string_one_comment'] : $default_strings['string_comments'];
+
+						try {
+							$item_data['text'] = sprintf( $format, $num_comments );
+						} catch ( \Throwable $e ) {
+							// PHP 8 throws on a stray % or an extra placeholder in a custom or translated
+							// string: show the string with the count in place of %s instead.
+							$item_data['text'] = str_replace( '%s', (string) $num_comments, $format );
+						}
 					}
 
 					if ('yes' === $repeater_item['link']) {
